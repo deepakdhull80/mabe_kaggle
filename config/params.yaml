@@ -1,0 +1,27 @@
+# config/params.yaml
+
+data:
+  # Path where final features are saved, relative to project root
+  processed_data_path: "data/03_processed/final_features.csv"
+  # List of columns to drop during feature preparation
+  drop_columns:
+    - video_id
+    - lab_id
+
+features:
+  # Parameters for time-series feature calculation
+  window_size: 15 # frames
+  min_movement_threshold: 0.1 # units
+  
+model:
+  name: "RandomForestClassifier"
+  # Hyperparameters for the classifier
+  n_estimators: 200
+  max_depth: 12
+  random_state: 42
+  
+training:
+  # Parameters for training loop
+  validation_split: 0.2
+  epochs: 10 # Only applicable if using iterative model like Keras/PyTorch
+  batch_size: 32 # Only applicable if using iterative model
